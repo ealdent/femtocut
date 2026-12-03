@@ -182,9 +182,25 @@ reproduce. In short:
 - every training call timed against LIBLINEAR 2.50 (and LIBSVM 3.37 with a
   linear kernel) through the official Python bindings, on identical data
 
-The first release benchmark target is **femtocut 0.2.0**. The harness records
-the crate version and a source checksum with each run. The [benchmark
-instructions](bench/README.md#running) describe how to reproduce the suite.
+### femtocut 0.2.0
+
+Speedups are geometric means over the 25 datasets. Training times cover every
+fit in nested cross-validation. An update adds one row to an existing model.
+
+| Comparison | Apple M5 Pro, squared hinge | Apple M5 Pro, hinge |
+|---|---:|---:|
+| Training vs LIBLINEAR | 4.9× | 3.5× |
+| Training vs LIBSVM (linear kernel) | – | 10.2× |
+| One-row update vs full femtocut retrain | 4.5× | 7.0× |
+| One-row update vs full LIBLINEAR retrain | 24.6× | 23.2× |
+
+The corrected repeated-CV test found no significant accuracy difference
+between femtocut and LIBLINEAR on any dataset for either loss (p < 0.05).
+
+Each solver used one thread. The full reports include the per-dataset timings,
+confidence intervals, and solution-quality measurements.
+
+- Apple M5 Pro (macOS, unpinned) · [full report](bench/results/v0.2.0/M5-Pro/REPORT.md), [sparse sweep](bench/results/v0.2.0/M5-Pro/sparse.md)
 
 ## Development
 
