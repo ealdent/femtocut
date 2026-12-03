@@ -22,12 +22,19 @@ a boundary between classes, and this one aims to do it small and fast.)
   the aligned buffer, the CPU-feature dispatch and the aarch64 NEON dot
   product for short rows.
 
+See the [0.2.0 benchmark results](#benchmarks) for training and incremental-update
+times on Intel x86-64 and Apple silicon.
+
 ## When to use it
 
 femtocut stores every row dense, so each weight update costs time in
 proportion to the number of features. In LIBLINEAR it costs time in
 proportion to the row's non-zero values. As rows get wider and sparser,
-LIBLINEAR needs fewer operations per weight update. Incremental fits can still benefit from warm starts.
+LIBLINEAR needs fewer operations per weight update. In the 0.2.0 sparse
+sweeps, with 2,000 training rows and 1,024 features, femtocut trained faster
+at 30% non-zero values and slower at 10% on both machines. Adding one row to
+an existing model was still faster than a full LIBLINEAR retrain at both
+densities. The [benchmark reports](#benchmarks) include the full sweep.
 
 Memory use depends on the full row width. The trainer keeps rows ×
 (features plus the bias column, rounded up to a multiple of 8) × 8 bytes.
@@ -187,12 +194,15 @@ reproduce. In short:
 Speedups are geometric means over the 25 datasets. Training times cover every
 fit in nested cross-validation. An update adds one row to an existing model.
 
-| Comparison | Apple M5 Pro, squared hinge | Apple M5 Pro, hinge |
-|---|---:|---:|
-| Training vs LIBLINEAR | 4.9× | 3.5× |
-| Training vs LIBSVM (linear kernel) | – | 10.2× |
-| One-row update vs full femtocut retrain | 4.5× | 7.0× |
-| One-row update vs full LIBLINEAR retrain | 24.6× | 23.2× |
+| Comparison | Intel i5-8400T, squared hinge | Intel i5-8400T, hinge | Apple M5 Pro, squared hinge | Apple M5 Pro, hinge |
+|---|---:|---:|---:|---:|
+| Training vs LIBLINEAR | 4.6× | 3.1× | 4.9× | 3.5× |
+| Training vs LIBSVM (linear kernel) | – | 10.0× | – | 10.2× |
+| One-row update vs full femtocut retrain | 4.7× | 6.9× | 4.5× | 7.0× |
+| One-row update vs full LIBLINEAR retrain | 25.7× | 23.1× | 24.6× | 23.2× |
+
+femtocut trained faster than LIBLINEAR on 24 of 25 datasets for both losses.
+LIBLINEAR was faster on `cnae9`, where only about 1% of the features are non-zero.
 
 The corrected repeated-CV test found no significant accuracy difference
 between femtocut and LIBLINEAR on any dataset for either loss (p < 0.05).
@@ -200,6 +210,7 @@ between femtocut and LIBLINEAR on any dataset for either loss (p < 0.05).
 Each solver used one thread. The full reports include the per-dataset timings,
 confidence intervals, and solution-quality measurements.
 
+- Intel i5-8400T (Linux, pinned to core 3) · [full report](bench/results/v0.2.0/i5-8400T/REPORT.md), [sparse sweep](bench/results/v0.2.0/i5-8400T/sparse.md)
 - Apple M5 Pro (macOS, unpinned) · [full report](bench/results/v0.2.0/M5-Pro/REPORT.md), [sparse sweep](bench/results/v0.2.0/M5-Pro/sparse.md)
 
 ## Development
