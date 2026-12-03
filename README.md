@@ -49,11 +49,13 @@ the model is refit often.
 
 ## Library
 
+Run `cargo add femtocut` in your project. To optimize the solver in debug
+builds and tests, set its package profile in `Cargo.toml`.
+
 ```toml
 [dependencies]
-femtocut = { git = "https://github.com/ealdent/femtocut", version = "0.2" }
+femtocut = "0.2"
 
-# Enable solver optimizations in debug builds and tests.
 [profile.dev.package.femtocut]
 opt-level = 3
 ```
@@ -117,7 +119,7 @@ sweep over C cheap.
 ## Command line
 
 ```bash
-cargo install --locked --path .    # from a clone of this repository
+cargo install femtocut --locked
 
 femtocut train -c 4 data.svm data.model         # squared hinge (default)
 femtocut train --loss hinge --folds 5 data.svm  # 5-fold stratified CV
