@@ -1,0 +1,503 @@
+{
+ "datasets": {
+  "iris": {
+   "n": 150,
+   "d": 4,
+   "classes": 3,
+   "class_counts": {
+    "0": 50,
+    "1": 50,
+    "2": 50
+   },
+   "density": 1.0,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "Iris species.",
+   "license": "CC BY 4.0",
+   "source": "UCI ML Repository, dataset 53 (copy bundled with scikit-learn)",
+   "url": "https://archive.ics.uci.edu/dataset/53",
+   "sha256": "918c0fbfee07e0ee1259e36b14b0fd24c677b1e12568e18d82603cea83419a8d"
+  },
+  "wine": {
+   "n": 178,
+   "d": 13,
+   "classes": 3,
+   "class_counts": {
+    "0": 59,
+    "1": 71,
+    "2": 48
+   },
+   "density": 1.0,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "Wine cultivars.",
+   "license": "CC BY 4.0",
+   "source": "UCI ML Repository, dataset 109 (copy bundled with scikit-learn)",
+   "url": "https://archive.ics.uci.edu/dataset/109",
+   "sha256": "3ef0f6d6ab789874aa7f8e52fb2f23736d02ee831a016bdfc1873f16c00a3208"
+  },
+  "parkinsons": {
+   "n": 195,
+   "d": 22,
+   "classes": 2,
+   "class_counts": {
+    "-1": 48,
+    "1": 147
+   },
+   "density": 1.0,
+   "grouped": true,
+   "n_groups": 32,
+   "scaling": "standard",
+   "description": "Parkinson's (+1) vs healthy (-1) voice recordings; ~6 per subject, grouped by subject.",
+   "source": "UCI ML Repository, dataset 174",
+   "url": "https://archive.ics.uci.edu/dataset/174",
+   "license": "CC BY 4.0",
+   "sha256": "12cc8770ac438d9dd11e702b265f83903cf2fc77f8907d85a9329891e260b31d",
+   "archive_sha256": "9baccfbcdac15d6d9347b37c2a352fb31d65c52e367df5a47d7543a55c75b0ab"
+  },
+  "sonar": {
+   "n": 208,
+   "d": 60,
+   "classes": 2,
+   "class_counts": {
+    "-1": 97,
+    "1": 111
+   },
+   "density": 0.9993,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "Mines (+1) vs rocks (-1) from sonar returns.",
+   "source": "UCI ML Repository, dataset 151",
+   "url": "https://archive.ics.uci.edu/dataset/151",
+   "license": "CC BY 4.0",
+   "sha256": "4085e87dc5a595ead6e67cf3435da983a1f1af503d0e7bdeddf889860c29cde9",
+   "archive_sha256": "088b0b6813fb5ab84736bc2a1e3d6bb886e317520d2f2c04152e2ed65af7a18d"
+  },
+  "heart": {
+   "n": 270,
+   "d": 13,
+   "classes": 2,
+   "class_counts": {
+    "-1": 150,
+    "1": 120
+   },
+   "density": 0.751,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "Heart disease present (+1) vs absent (-1).",
+   "source": "UCI ML Repository, dataset 145",
+   "url": "https://archive.ics.uci.edu/dataset/145",
+   "license": "CC BY 4.0",
+   "sha256": "02ffde6987f7a6e0c9461080c6284fca86ce509168e645441b27f6c740662b24",
+   "archive_sha256": "04e44018af4f4b32008029fbfb1079e112d3b372bb032dd1ae361c74d7528b2c"
+  },
+  "ionosphere": {
+   "n": 351,
+   "d": 34,
+   "classes": 2,
+   "class_counts": {
+    "-1": 126,
+    "1": 225
+   },
+   "density": 0.8809,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "Good (+1) vs bad (-1) radar returns.",
+   "source": "UCI ML Repository, dataset 52",
+   "url": "https://archive.ics.uci.edu/dataset/52",
+   "license": "CC BY 4.0",
+   "sha256": "1841119b68b1215c25660dda3c25bdca337fb69e1c0396fbe1ecf47f434a3a65",
+   "archive_sha256": "4d218ece62756c99659011a13052d06464f13cb2b3d0410ce2aef16de1403860"
+  },
+  "libras": {
+   "n": 360,
+   "d": 90,
+   "classes": 15,
+   "class_counts": {
+    "1": 24,
+    "2": 24,
+    "3": 24,
+    "4": 24,
+    "5": 24,
+    "6": 24,
+    "7": 24,
+    "8": 24,
+    "9": 24,
+    "10": 24,
+    "11": 24,
+    "12": 24,
+    "13": 24,
+    "14": 24,
+    "15": 24
+   },
+   "density": 0.9999,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "Brazilian sign language hand movements, 15 classes.",
+   "source": "UCI ML Repository, dataset 181",
+   "url": "https://archive.ics.uci.edu/dataset/181",
+   "license": "CC BY 4.0",
+   "sha256": "3d20640df0b8cb4ef198f601fba75b9b51078cd28e8db5fdb15174e63bf665f1",
+   "archive_sha256": "486f22f63919002a991be4042d7c7489a56cbd5f40f2930a24f80744c93e7105"
+  },
+  "musk1": {
+   "n": 476,
+   "d": 166,
+   "classes": 2,
+   "class_counts": {
+    "-1": 269,
+    "1": 207
+   },
+   "density": 0.9964,
+   "grouped": true,
+   "n_groups": 92,
+   "scaling": "standard",
+   "description": "Musk (+1) vs non-musk (-1) molecule conformations; grouped by molecule.",
+   "source": "UCI ML Repository, dataset 74",
+   "url": "https://archive.ics.uci.edu/dataset/74",
+   "license": "CC BY 4.0",
+   "sha256": "3f5455a41fd661a3fce842f89e7ff63456e0cf90bab9366e51686a795854865b",
+   "archive_sha256": "84fd967a312cfe1d48d6f5a2becdda68f122767c0d51a3246cf699ff92a66031"
+  },
+  "breast_cancer": {
+   "n": 569,
+   "d": 30,
+   "classes": 2,
+   "class_counts": {
+    "-1": 357,
+    "1": 212
+   },
+   "density": 0.9954,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "Breast cancer diagnosis: malignant (+1) vs benign (-1).",
+   "license": "CC BY 4.0",
+   "source": "UCI ML Repository, dataset 17 (copy bundled with scikit-learn)",
+   "url": "https://archive.ics.uci.edu/dataset/17",
+   "sha256": "d9f1d2d3d924206be4be5e9814f31c66ede56f35038dab25dcb8553cc2bcefa1"
+  },
+  "pd_speech": {
+   "n": 756,
+   "d": 753,
+   "classes": 2,
+   "class_counts": {
+    "-1": 192,
+    "1": 564
+   },
+   "density": 0.9953,
+   "grouped": true,
+   "n_groups": 252,
+   "scaling": "standard",
+   "description": "Parkinson's (+1) vs healthy (-1) speech features; 3 recordings per subject, grouped by subject.",
+   "source": "UCI ML Repository, dataset 470",
+   "url": "https://archive.ics.uci.edu/dataset/470",
+   "license": "CC BY 4.0",
+   "sha256": "c0a3b47fb26fc0c539bf6e4af15ce26ad42750e9363656dd4b4ded04ccd25624",
+   "archive_sha256": "f161da296e4d6adbf8cc2f5d78c9b9c924f7dcd290b6f4c27424841df644e991"
+  },
+  "vehicle": {
+   "n": 846,
+   "d": 18,
+   "classes": 4,
+   "class_counts": {
+    "1": 218,
+    "2": 212,
+    "3": 217,
+    "4": 199
+   },
+   "density": 0.993,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "Vehicle silhouettes, classes 1=bus, 2=opel, 3=saab, 4=van.",
+   "source": "UCI ML Repository, dataset 149",
+   "url": "https://archive.ics.uci.edu/dataset/149",
+   "license": "CC BY 4.0",
+   "sha256": "f300336bde5c6a81659048904e661f96c1868070fb2b9020f522cb24483f7e9a",
+   "archive_sha256": "66ca807d5be5e3403cf035a579e85113880c3019d6cde825670deff05a4a71e0"
+  },
+  "german": {
+   "n": 1000,
+   "d": 24,
+   "classes": 2,
+   "class_counts": {
+    "-1": 300,
+    "1": 700
+   },
+   "density": 0.7495,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "Good (+1) vs bad (-1) credit risk; numeric encoding (german.data-numeric).",
+   "source": "UCI ML Repository, dataset 144",
+   "url": "https://archive.ics.uci.edu/dataset/144",
+   "license": "CC BY 4.0",
+   "sha256": "7d8efbed94e28bd6d885888f0aa9b727da581f04b3ed4690a1f7c59722870de9",
+   "archive_sha256": "e12d9d5def6845c0622634a1cd2ab87fa470668c4298f1ec52a4e403376a435b"
+  },
+  "cnae9": {
+   "n": 1080,
+   "d": 856,
+   "classes": 9,
+   "class_counts": {
+    "1": 120,
+    "2": 120,
+    "3": 120,
+    "4": 120,
+    "5": 120,
+    "6": 120,
+    "7": 120,
+    "8": 120,
+    "9": 120
+   },
+   "density": 0.0078,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "maxabs",
+   "description": "Business descriptions (word counts), 9 categories. Sparse.",
+   "source": "UCI ML Repository, dataset 233",
+   "url": "https://archive.ics.uci.edu/dataset/233",
+   "license": "CC BY 4.0",
+   "sha256": "ee01660ebf245dcc0271136b7a68419c86638c81ee817de43b88b538dd89c52b",
+   "archive_sha256": "458957518ec4339e0fc456837a96d44419ef81ae61425a6cdf2451112f18fbaa"
+  },
+  "semeion": {
+   "n": 1593,
+   "d": 256,
+   "classes": 10,
+   "class_counts": {
+    "0": 161,
+    "1": 162,
+    "2": 159,
+    "3": 159,
+    "4": 161,
+    "5": 159,
+    "6": 161,
+    "7": 158,
+    "8": 155,
+    "9": 158
+   },
+   "density": 0.3286,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "Handwritten digits, 16x16 binary pixels.",
+   "source": "UCI ML Repository, dataset 178",
+   "url": "https://archive.ics.uci.edu/dataset/178",
+   "license": "CC BY 4.0",
+   "sha256": "e75cc0e2950b8f2727b081863ca36e4192ccf92b2f75915e76094fd1ada5da07",
+   "archive_sha256": "6fb091394714cddda5751d4e1c2781ab094e7cf15de07917fb40e581f19efc75"
+  },
+  "digits": {
+   "n": 1797,
+   "d": 64,
+   "classes": 10,
+   "class_counts": {
+    "0": 178,
+    "1": 182,
+    "2": 177,
+    "3": 183,
+    "4": 181,
+    "5": 182,
+    "6": 181,
+    "7": 179,
+    "8": 174,
+    "9": 180
+   },
+   "density": 0.5107,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "Handwritten digits, 8x8 pixel counts.",
+   "license": "CC BY 4.0",
+   "source": "UCI ML Repository, dataset 80 test split (copy bundled with scikit-learn)",
+   "url": "https://archive.ics.uci.edu/dataset/80",
+   "sha256": "41b1acc853ec5cfb73a0ddabe82a326c96c932a8bf4998c153986c001c264d78"
+  },
+  "syn_n50_d10": {
+   "n": 50,
+   "d": 10,
+   "classes": 2,
+   "class_counts": {
+    "-1": 24,
+    "1": 26
+   },
+   "density": 1.0,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "sklearn make_classification(n=50, d=10, classes=2, informative=4, redundant=2, flip_y=0.03, seed=395960).",
+   "source": "synthetic",
+   "license": "n/a",
+   "sha256": "bb3302c36bba8278a046182ea616fcfac37e669b8bd6bbc7b7ca4a09f06edf77"
+  },
+  "syn_n50_d100": {
+   "n": 50,
+   "d": 100,
+   "classes": 2,
+   "class_counts": {
+    "-1": 24,
+    "1": 26
+   },
+   "density": 1.0,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "sklearn make_classification(n=50, d=100, classes=2, informative=10, redundant=5, flip_y=0.03, seed=396050).",
+   "source": "synthetic",
+   "license": "n/a",
+   "sha256": "fee7fb72aa1846fe04519b60003c02cbad2f4622cbf5bfc82d68cc40d0f829d2"
+  },
+  "syn_n50_d1000": {
+   "n": 50,
+   "d": 1000,
+   "classes": 2,
+   "class_counts": {
+    "-1": 25,
+    "1": 25
+   },
+   "density": 1.0,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "sklearn make_classification(n=50, d=1000, classes=2, informative=20, redundant=10, flip_y=0.03, seed=396950).",
+   "source": "synthetic",
+   "license": "n/a",
+   "sha256": "78c1bb505f224f77ca928a0b04ee3b6d69d6cfbcd3b5a9c491f6dc5891f993b0"
+  },
+  "syn_n200_d10": {
+   "n": 200,
+   "d": 10,
+   "classes": 2,
+   "class_counts": {
+    "-1": 99,
+    "1": 101
+   },
+   "density": 1.0,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "sklearn make_classification(n=200, d=10, classes=2, informative=4, redundant=2, flip_y=0.03, seed=1583810).",
+   "source": "synthetic",
+   "license": "n/a",
+   "sha256": "6b7c7eb485a2e274b6cc6bf99f44d39140ac2063705f6b02b633473a08dba648"
+  },
+  "syn_n200_d100": {
+   "n": 200,
+   "d": 100,
+   "classes": 2,
+   "class_counts": {
+    "-1": 102,
+    "1": 98
+   },
+   "density": 1.0,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "sklearn make_classification(n=200, d=100, classes=2, informative=10, redundant=5, flip_y=0.03, seed=1583900).",
+   "source": "synthetic",
+   "license": "n/a",
+   "sha256": "4d25db0b5b608144512f3465fef67dca7615258d9cb0c2289bc1b99676952d1b"
+  },
+  "syn_n200_d1000": {
+   "n": 200,
+   "d": 1000,
+   "classes": 2,
+   "class_counts": {
+    "-1": 99,
+    "1": 101
+   },
+   "density": 1.0,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "sklearn make_classification(n=200, d=1000, classes=2, informative=20, redundant=10, flip_y=0.03, seed=1584800).",
+   "source": "synthetic",
+   "license": "n/a",
+   "sha256": "a6a6ffcee84e48a7a723345ca38ab52839122ffc2a8475f142354f84332ed8d3"
+  },
+  "syn_n1000_d10": {
+   "n": 1000,
+   "d": 10,
+   "classes": 2,
+   "class_counts": {
+    "-1": 501,
+    "1": 499
+   },
+   "density": 1.0,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "sklearn make_classification(n=1000, d=10, classes=2, informative=4, redundant=2, flip_y=0.03, seed=7919010).",
+   "source": "synthetic",
+   "license": "n/a",
+   "sha256": "a482c9ea0581e29cea81a1fef4dc89ffb790c27a0af09d6f04465d67492a6b33"
+  },
+  "syn_n1000_d100": {
+   "n": 1000,
+   "d": 100,
+   "classes": 2,
+   "class_counts": {
+    "-1": 505,
+    "1": 495
+   },
+   "density": 1.0,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "sklearn make_classification(n=1000, d=100, classes=2, informative=10, redundant=5, flip_y=0.03, seed=7919100).",
+   "source": "synthetic",
+   "license": "n/a",
+   "sha256": "4e4b76c01abe3325a1c76aee4e3ea0dabda04d6ad3898af2639d028bfd762868"
+  },
+  "syn_n1000_d1000": {
+   "n": 1000,
+   "d": 1000,
+   "classes": 2,
+   "class_counts": {
+    "-1": 502,
+    "1": 498
+   },
+   "density": 1.0,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "sklearn make_classification(n=1000, d=1000, classes=2, informative=20, redundant=10, flip_y=0.03, seed=7920000).",
+   "source": "synthetic",
+   "license": "n/a",
+   "sha256": "e09a8cd8e1f721843d85b95035395a926a46cf3d3e0aa76ca0c6ea4fce82523b"
+  },
+  "syn_k5_n500_d50": {
+   "n": 500,
+   "d": 50,
+   "classes": 5,
+   "class_counts": {
+    "0": 101,
+    "1": 100,
+    "2": 102,
+    "3": 101,
+    "4": 96
+   },
+   "density": 1.0,
+   "grouped": false,
+   "n_groups": null,
+   "scaling": "standard",
+   "description": "sklearn make_classification(n=500, d=50, classes=5, informative=5, redundant=2, flip_y=0.03, seed=55).",
+   "source": "synthetic",
+   "license": "n/a",
+   "sha256": "7ea69c1b392f8d81b9977a0607575193b74e1c1534769fa80f4c9246c5fd0d2a"
+  }
+ },
+ "generated_with": {
+  "python": "3.14.8",
+  "numpy": "2.5.4",
+  "scikit-learn": "1.9.1"
+ }
+}

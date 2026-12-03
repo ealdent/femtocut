@@ -1,0 +1,26 @@
+[package]
+name = "femtocut"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Small, fast linear SVM for dense data (dual coordinate descent) with warm-start incremental updates"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ealdent/femtocut"
+readme = "README.md"
+keywords = ["svm", "machine-learning", "classification", "linear"]
+categories = ["science", "algorithms"]
+include = ["/src", "/tests", "/README.md", "/LICENSE-*", "/THIRD_PARTY_LICENSES"]
+
+[lib]
+name = "femtocut"
+path = "src/lib.rs"
+
+[[bin]]
+name = "femtocut"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+codegen-units = 1
+lto = "fat"

@@ -1,0 +1,6 @@
+# Benchmark harness only; the Rust crate has no Python dependency.
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+liblinear-official==2.50.0
+libsvm-official==3.37.0
