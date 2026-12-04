@@ -20,7 +20,8 @@ a boundary between classes, and this one aims to do it small and fast.)
   one works in the other.
 - **No dependencies, no unsafe in the solver logic**. `unsafe` appears only in
   the aligned buffer, the CPU-feature dispatch and the aarch64 NEON dot
-  product for short rows.
+  product for short rows. All three are checked with
+  [Miri](https://github.com/rust-lang/miri) (see [Development](#development)).
 
 See the [0.2.0 benchmark results](#benchmarks) for training and incremental-update
 times on Intel x86-64 and Apple silicon.
@@ -225,6 +226,28 @@ cargo run --release --example timing -- bench/data/sonar.svm 1   # quick fit tim
 
 `examples/bench_worker.rs` is the process the benchmark harness drives.
 `examples/timing.rs` times a single dataset.
+
+The `unsafe` code is checked with [Miri](https://github.com/rust-lang/miri),
+which runs the unit and integration tests in an interpreter that detects
+undefined behavior. The three runs below cover x86-64 without AVX2 and FMA,
+x86-64 with them (the dispatched code path) and aarch64 (the NEON dot
+product). The five slowest tests are left out; without them each run takes
+five to six hours on the i5-8400T. The CLI tests are not run, because Miri
+does not start processes.
+
+```bash
+rustup toolchain install nightly --component miri,rust-src
+
+miri_tests() {
+    MIRIFLAGS=-Zmiri-disable-isolation cargo +nightly miri test "$@" \
+        --lib --test solver -- \
+        --skip indexed_and_dense --skip cached_fits --skip newton_fallback \
+        --skip reaches_optimum --skip incremental_fit
+}
+miri_tests
+RUSTFLAGS="-C target-feature=+avx2,+fma" miri_tests
+miri_tests --target aarch64-unknown-linux-gnu
+```
 
 ## Limitations and possible next steps
 
