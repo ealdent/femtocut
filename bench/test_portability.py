@@ -44,7 +44,11 @@ class ManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "manifest.json"
             path.write_text(json.dumps({"datasets": entries}))
-            with patch.dict(os.environ, {"FEMTOCUT_DATASET_MANIFEST": str(path)}):
+            # A stand-in data file, so the test needs no downloaded data.
+            (Path(tmp) / "iris.svm").write_text("1 1:0.5\n")
+            with patch.dict(os.environ, {"FEMTOCUT_DATASET_MANIFEST": str(path)}), patch.object(
+                harness.dsets, "DATA", Path(tmp)
+            ):
                 self.assertEqual(harness.dsets.manifest()["iris"]["sha256"], "0" * 64)
                 with self.assertRaisesRegex(SystemExit, "does not match the SHA-256"):
                     harness.dsets.load("iris")
