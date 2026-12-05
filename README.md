@@ -1,5 +1,7 @@
 # femtocut
 
+[![CI](https://github.com/ealdent/femtocut/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ealdent/femtocut/actions/workflows/ci.yml)
+
 A small, fast linear support vector machine in Rust, for dense problems with
 up to about a thousand features and a few thousand examples. It works as a
 library with no dependencies and as a command-line tool, and it can absorb new
